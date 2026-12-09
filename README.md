@@ -1,3 +1,3 @@
-# Welcome The 3rd LISA Sprint!
+# Welcome The 5th LISA Sprint!
 
-Please see the website here: https://tlittenberg.github.io/lisa_sprint_2025/
+Please see the website here: https://rjrosati.github.io/lisa_sprint_2027/
