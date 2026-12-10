@@ -19,21 +19,26 @@
       font-family: 'Roboto', sans-serif;
       color: #fff;
     }
+    html {
+      background-color: #111; /* Fallback so white text never sits on white */
+    }
     body {
-      background-image: url('img/nashville_skyline.jpg');
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      background-size: cover;
       position: relative;
     }
+    /* Background photo on its own fixed layer. iPhone Safari ignores
+       background-attachment: fixed, but does support position: fixed.
+       The 50% black gradient keeps white text at WCAG AA contrast
+       even over the brightest parts of the skyline. */
     body::before {
       content: '';
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.05); /* Semi-transparent black overlay */
+      height: 100vh;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url('img/nashville_skyline.jpg') center / cover no-repeat;
       z-index: -1;
     }
     h1, h2, h3 {
@@ -46,7 +51,7 @@
     }
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 720px; /* ~80 characters per line */
       margin: 0 auto;
     }
     ul {
@@ -70,17 +75,6 @@
       color: #fff;
       text-align: center;
       padding: 0 20px;
-    }
-    /* Dark Overlay */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);  /* Semi-transparent black */
-      z-index: -1;
     }
     .hero h1 {
       font-size: 5.5rem;
@@ -123,9 +117,13 @@
       font-size: 2.5rem;
       margin-bottom: 20px;
     }
-    .section p {
+    .section p,
+    .section li {
       font-size: 1.1rem;
       line-height: 1.6;
+    }
+    .section p {
+      margin-bottom: 1em;
     }
 
     /* Call-to-action buttons */
@@ -182,7 +180,7 @@
     </nav>
     <div class="hero-content">
       <h1>The 5th LISA Sprint</h1>
-      <p>May 17-19, 2027 | Nashville, TN</p>
+      <p>May 17–19, 2027 | Nashville, TN</p>
     </div>
   </div>
 
@@ -218,7 +216,7 @@
   <section class="section">
     <div class="container">
       <h2>Logistics</h2>
-      Logistics information coming soon!
+      <p>Logistics information coming soon!</p>
           <!--
       <div class="floathalf" >
       <iframe style="width: 100%;" src="https://www.google.com/maps/d/u/0/embed?mid=1jOWxfWrjkDKrnuOPwKWZeN5Wr3lVeKg&ehbc=2E312F&noprof=1" width="640" height="480"></iframe>
@@ -226,9 +224,7 @@
       <div class="floathalf" style="background-color: rgba(0,0,0,0.6);">
       <p>The 2025 LISA Sprint will take place at the Downtown Branch of the Huntsville Public Library. As you can see on the map to the left, the library is a short walk from Downtown Huntsville’s Big Spring Park and its nearby hotels and restaurants. There is also a Publix in this walking area as well for any grocery or other needs. The downtown area requires an Uber (or rental car) to get to from the airport. But, once you are in the downtown area, you will not need a vehicle to get around. </p>
           -->
-      <br />
       <p><b>Schedule</b>: Start at <strong>Vanderbilt University's Sony Building, room TBD</strong> 9:30 am. Lunch 12:30pm - 1:30 pm. Finish at 5pm, except for the last day when we'll finish at 3pm.</p>
-      <br />
 
       <p>Ad for Nashville tourism, things to do, excursions, etc goes here.</p>
       <p>Here is another small map of possible lunch locations and their walking distance from the Sony Building:</p>
@@ -239,7 +235,7 @@
   </section>
   <section class="section" style="background-color: rgba(0,0,0,0.5);">
     <div class="container">
-        <h2 id="apply">Code of Conduct</h2>
+        <h2 id="conduct">Code of Conduct</h2>
         <p>Our Code of Conduct for the meeting is available here.</p>
         <a href="./LISA_sprint_CODE_OF_CONDUCT.pdf" class="cta-button">Code of Conduct</a>
     </div>
